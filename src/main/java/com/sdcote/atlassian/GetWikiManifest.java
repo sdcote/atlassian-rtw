@@ -40,7 +40,8 @@ public class GetWikiManifest {
         config.set(ConfigTag.USERNAME, vaultEntry.get("username"));
         config.set(ConfigTag.PASSWORD, vaultEntry.get("password"));
         config.set(ConfigTag.FLATTEN, true);
-        config.set(ConfigTag.QUERY, "space=\"SI\" AND type = \"page\" AND lastmodified<=\"2023-01-01\"");
+        //config.set(ConfigTag.QUERY, "space=\"SI\" AND type = \"page\" AND lastmodified<=\"2023-01-01\"");
+        config.set(ConfigTag.QUERY, "space=\"NAV\"");
 
         // Create and configure our reader
         FrameReader reader = new ConfluenceFrameReader();
