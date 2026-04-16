@@ -126,6 +126,9 @@ public class Atlassian {
                 final int status = httpResponse.statusCode();
                 apiResponse.setStatusCode(status);
 
+                String body = httpResponse.body();
+
+
                 // Debug messages
                 if (Log.isLogging(Log.DEBUG_EVENTS)) {
                     Log.debug(String.format("Request:%n   %s%nResponse:%n    %s", request.toString(), status));
@@ -138,6 +141,11 @@ public class Atlassian {
                     } else if (status >= 500) {
                         Log.debug(String.format("Server error - %s", status));
                     }
+
+                    // Show error body
+                    if (status >= 400 ) {
+                        Log.debug(String.format("Error Response body: %s", body));
+                    }
                 }
 
                 // Status of a 301 or a 302, look for a Location: header in the response and use that URL
@@ -145,9 +153,8 @@ public class Atlassian {
                     apiResponse.setLink(httpResponse.headers().firstValue("Location").toString());
                 }
 
-                if (status == 200) {
-                    String body = httpResponse.body();
 
+                if (status == 200) {
                     Log.debug(String.format("Marshaling response body of '%s%s", body.substring(0, Math.min(body.length(), 500)), body.length() <= 500 ? "'" : " ...'"));
 
                     // Parse the body into frames
@@ -198,7 +205,8 @@ public class Atlassian {
                                 apiResponse.add(results); // This is a single result, add it to the return value
                             }
                         } else {
-                            Log.debug("RESPONSE: NO RESPONSE DATA RETURNED");
+                            Log.info("No results assuming a singlular response");
+                            apiResponse.add(responseFrame);
                         }
                     } else {
                         Log.debug("There were no valid frames in the response body");

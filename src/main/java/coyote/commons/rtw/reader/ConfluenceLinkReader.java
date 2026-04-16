@@ -1,5 +1,8 @@
-package com.sdcote.atlassian;
+package coyote.commons.rtw.reader;
 
+import com.sdcote.atlassian.ApiResponse;
+import com.sdcote.atlassian.Atlassian;
+import com.sdcote.atlassian.PageInfo;
 import coyote.commons.DataFrameUtil;
 import coyote.commons.StringUtil;
 import coyote.commons.cfg.Config;
@@ -11,7 +14,6 @@ import coyote.commons.rtw.ConfigTag;
 import coyote.commons.rtw.FrameReader;
 import coyote.commons.rtw.context.TransactionContext;
 import coyote.commons.rtw.context.TransformContext;
-import coyote.commons.rtw.reader.AbstractFrameReader;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -28,7 +30,7 @@ import java.util.List;
  * transforms can operate on that list. Additionally, the list can be output to a variety of formats and read as input to other jobs
  * that can use the links to perform more detailed processing.</p>
  */
-public class ConfluenceFrameReader extends AbstractFrameReader implements FrameReader {
+public class ConfluenceLinkReader extends AbstractFrameReader implements FrameReader {
     private static final String DEFAULT_BATCH_SIZE = "250";
 
     /**
@@ -42,7 +44,7 @@ public class ConfluenceFrameReader extends AbstractFrameReader implements FrameR
     /**
      * This is the basicAuth string to use for authentication.
      */
-    private String authToken = null;
+    protected String authToken = null;
     /**
      * The current row index, what has been read by the reader (not the batch).
      */
@@ -116,7 +118,7 @@ public class ConfluenceFrameReader extends AbstractFrameReader implements FrameR
      * to make sure there are no issues or conflicts with other settings. For
      * example, settings that were present during configuration may have changed
      * at the time of initialization. If there are any issues during
-     * initialization, simply place an error in the Transform context:
+     * initialization, place an error in the Transform context:
      * {@code context.setError("Initialization error");}</p>
      *
      * <p>Once all components have been initialized, the engine will start
